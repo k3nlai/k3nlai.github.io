@@ -1,0 +1,86 @@
+.container {
+	display: flex;
+}
+
+.container div {
+  background-color: #f1f1f1;
+  margin: 10px;
+  padding: 10px;
+  font-size: 20px; 
+}
+
+/*Song blog css */
+.song-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+}
+.song-card {
+    width: 120px;
+    height: 120px;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #141475;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.song-card:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+.song-card a,
+.song-card .no-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.song-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.filter-container {
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.filter-btn {
+    background-color: #141475;
+    color: #d1d1d1;
+    border: 1px solid #3b3b9c;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #3b3b9c;
+    color: #ffffff;
+}
+
+.filter-btn:active {
+    transform: scale(0.97);
+}
+
+}
+
+/* Mainblog css*/
+.image {
+  display: flex;             /* Turns the container into a flexbox */
+  justify-content: center;   /* Centers the images horizontally */
+  align-items: center;       /* Aligns them vertically in the middle */
+  gap: 20px;                 /* Adds a nice space between the two images */
+  margin-top: 40px;          /* Optional: adds some spacing from the top */
+}
+
+/* Optional: control the size of the images so they fit nicely */
+.image-container img {
+    max-width: 150px;          /* Adjust size as needed */
+    height: auto;
+}

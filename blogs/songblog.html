@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<style>
+
+</style>
+<body bgcolor="#0B0B58" text="grey">
+    <!--27 Aug
+    Yo this is just a blog page. I'm writing this code today during my first sem of college.-->
+
+    <div id="AOTM">
+        Album of the Month:
+    </div>
+
+    <div id="AOTY">
+        Album of the Year: 
+    </div>
+
+    <div id="SOTM"> 
+        Songs of the Month:<br>
+        1. <img src="siys.webp" width="100" title="Safe in your skin">
+        2. 
+
+    </div>
+
+    <div>
+        Song of the Year: <br>
+    </div>
+
+    <div>
+        Favourate artists:
+        <ol>
+            <li>Nothing (shoegaze)</li>
+            <li>Vacations</li>
+            <li>Kings of Convenience</li>
+            <li>TTNG(most of their songs I like)</li>
+            <li>Elliot Smith</li>
+            <li>Mac DeMarco</li>
+            <li>Mondrang Project</li>
+            <li>The Koi</li>
+            <li>Zoo Kid</li>
+            <li>Cosmo Pyke</li>
+            <li>BADBADNOTGOOD</li>
+            <li>Dev Lemons</li>
+        </ol>
+    </div>
+
+    <h3>Niche Songs/Albums I don't wanna miss:</h3>
+
+    <!-- Interactive Genre Filter Buttons -->
+    <div class="filter-container" id="genre-filters">
+        <button type="button" class="filter-btn active" onclick="filterSongs('all', this)">All</button>
+        <button type="button" class="filter-btn" onclick="filterSongs('shoegaze', this)">Shoegaze / Dreampop</button>
+        <button type="button" class="filter-btn" onclick="filterSongs('j-rock', this)">J-Rock / J-Indie</button>
+        <button type="button" class="filter-btn" onclick="filterSongs('indie', this)">Indie / Bedroom Pop</button>
+        <button type="button" class="filter-btn" onclick="filterSongs('ambient', this)">Ambient / Soft</button>
+        <button type="button" class="filter-btn" onclick="filterSongs('emo', this)">Emo / Alt-Rock</button>
+    </div>
+    
+    <!-- Flex container where each song appears side by side as a clickable thumbnail with tooltip -->
+    <div class="song-grid" id="niche-songs-grid"></div>
+
+    <script>
+        // All 57 songs with exact URLs, titles, personal notes, and genre tags
+        const nicheSongs = [
+            {
+                url: "https://youtu.be/2MPQ_JCEMm8?list=RD2MPQ_JCEMm8&t=225",
+                tooltip: "破\nIt's very sad, yet the tempo is average fast.",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/eD7tRv4A1FA?list=RDeD7tRv4A1FA&t=41",
+                tooltip: "ivri - tower of memories",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/X_9kUxiG1us?list=RD2MPQ_JCEMm8&t=35",
+                tooltip: "To My Love\nNot the best but still chord progressions and layering is good. Overall vibe is good.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/QIruHnnfShw?list=RDQIruHnnfShw&t=34",
+                tooltip: "I want you by my side\nGreat Shoegaze vibe. Overall song is good ig.",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/xnaxp24_bfM?list=RDxnaxp24_bfM",
+                tooltip: "ease - whirr",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/jW92-crorAs?list=RDjW92-crorAs",
+                tooltip: "kurffew - signs",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/yfgfYfS4XBo?list=RDmi_5tf9n7-Y&t=25",
+                tooltip: "Hello Juliet - Clarion",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/hWKsw7RBUAo?list=RDhWKsw7RBUAo&t=8",
+                tooltip: "幸福の培養",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/yVfhY6ZDoTA?list=RDyVfhY6ZDoTA&t=2",
+                tooltip: "Trooper Salute \"絶縁\" AudioTrack from『友達がいました』\nI just love the fuckin intro. And the guitar lead. And the Vocals.",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/LuQrLsTUcN0?list=RDpsLhTyj1sAY&t=92",
+                tooltip: "Bon Iver - Flume\nHoly SHit, how tf did i stumble upon this. Godamn, the ringing of the guitar adds to the whole tone of the song.",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/U-nV5R_Mm6g?list=RDU-nV5R_Mm6g&t=46",
+                tooltip: "Free Throw - Hey Ken, Someone Methodically Mushed the Donuts",
+                genre: "emo"
+            },
+            {
+                url: "https://youtu.be/9GHQkUhze7o?list=RD9GHQkUhze7o",
+                fallbackText: "Hazel - Far Apart",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/AHAs4NZ_snw?list=RDRiep__zR_aw",
+                tooltip: "Strings & Heart - stay for a while\nVery comfy song.",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/5nI1oO4B4ok?list=RDRiep__zR_aw",
+                tooltip: "Marlon Funaki - when sunday comes around (Official Audio)",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/yv7r_Xxqpto?list=RDRiep__zR_aw",
+                tooltip: "Let It Win - Neu Blume\nIt sounds like \"I think I like when it rains\"",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/3il3YTIAFAA?list=RDRiep__zR_aw",
+                tooltip: "untitled - Restless (Acoustic)\nI've heard it before but idk where i've heard it from.",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/W3FBqiqF-w8?list=RDRiep__zR_aw",
+                tooltip: "limerent object - jacal\nImmediate Stank Face. The harmonics are so fucking goood.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/QQyHz_inGo8?list=RDQQyHz_inGo8",
+                tooltip: "honeydip - \"Summer's Gone\"",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/9aED02XuLwo?list=RD9aED02XuLwo",
+                tooltip: "Ichiko Aoba - Asleep Among Endives\nToo fucking soft. A marshmellow soft. I can die peacefully knowing such types of songs exist.",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/o3Fe6JMXXGY",
+                tooltip: "Aviram- It Takes A Lot To Try (Acoustic Version)",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/ZdB8VRzhvkw",
+                tooltip: "shrimp - this body means nothing to me",
+                genre: "emo"
+            },
+            {
+                url: "https://youtu.be/5p_DvecvJKc?list=RD5p_DvecvJKc",
+                tooltip: "Delusionalism - MASS OF THE FERMENTING DREGS",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/1XLcZgOtQtQ?list=RD1XLcZgOtQtQ",
+                tooltip: "NaCl - メビウス",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/5s5GQ0WL5Js?list=RD5s5GQ0WL5Js",
+                tooltip: "Strings & Heart - how it feels to live",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/xrUTPCv4WZw?list=RDxrUTPCv4WZw",
+                tooltip: "なつやすみおわる！- cephalo",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/BevBa3-iWAQ?list=RDxrUTPCv4WZw",
+                tooltip: "揺れるは幽霊 - \"echoes of fading girl\"",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/CO9jj2s2YHQ?list=RDxrUTPCv4WZw",
+                tooltip: "Big Sky - Beachside Talks",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/yfgfYfS4XBo?list=RDmi_5tf9n7-Y",
+                tooltip: "Hello Juliet - Clarion",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/qKrw7o8FMV8?list=RDqKrw7o8FMV8",
+                tooltip: "あなたは煙草 私はシャボン - Lovely Summer Chan",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/GzbmmFUU2Gg?list=RDGzbmmFUU2Gg",
+                tooltip: "傷口にお砂糖 - CARAMEL CANDiD",
+                genre: "j-rock"
+            },
+            {
+                url: "https://youtu.be/W4F0eeFqiU4?list=OLAK5uy_nodomtxp96D3Wc5uUwsXX78Yvu86SYcp8",
+                tooltip: "Nothing - Fever Queen",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/eWA_EfJt8QA?list=RDeWA_EfJt8QA",
+                tooltip: "All Things Heavy - Mynolia",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/wNWLDkz-0oM?list=RDeWA_EfJt8QA",
+                tooltip: "Rag Doll - Pencil Legs\nVery good for doing edits of travel videos.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/fJskjErEe0s?list=RDeWA_EfJt8QA",
+                tooltip: "Perfect Dark (New York Version) - Flyte\nLooks like I stumbled upon something.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/oKHqBUwph0I?list=RDeWA_EfJt8QA",
+                tooltip: "bliss - iogi music\nI just wanna smile ear to ear when listening to this.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/wBv4oV46NAo?list=RDeWA_EfJt8QA",
+                tooltip: "Coyote - Dylan LeBlanc\nHoly Guitar Riff.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/3lY6lTejA6s?list=RDeWA_EfJt8QA",
+                tooltip: "Summersurf - Löwenzahnhonig\nFit to be in a playlist of western music.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/dv6RgVNb0Rk?list=RDeWA_EfJt8QA",
+                tooltip: "Come Home - Handsome Shirt\nMight as well fall asleep.",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/rNGzKvdxAmM?list=RDeWA_EfJt8QA",
+                tooltip: "Husky - Wristwatch\nToo niche to even enjoy. Might enjoy later.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/pwCj_lK_Ey8?list=RDeWA_EfJt8QA",
+                tooltip: "crusade - petal redd\nAsthetic album cover. So fucking good.",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/0d0MzN-rCh4?list=RD0d0MzN-rCh4",
+                tooltip: "scars - petal redd\nI think i'll say its better than the above.",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/-GEf9-TtU10?list=RDRlhbGW294TI",
+                tooltip: "desire machine - spirit blue\nToo niche bruv.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/Ph7a_LSY6rc?list=RDPh7a_LSY6rc",
+                tooltip: "two face - purc\nNot proud to say that I found this from insta, but it's still good asf.",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/IP_iDi0u03I?list=RDIP_iDi0u03I",
+                tooltip: "oh, you - tommy oeffling\ncute pic",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/yUcIaHh4HEA?list=RDyUcIaHh4HEA",
+                tooltip: "恋人へ - Lamp\nRecommended by my emo friend",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/dQyO61aRyCU?list=RDdQyO61aRyCU",
+                tooltip: "i was all over her - salvia path",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/4H46FFhTNro?list=RD4H46FFhTNro",
+                tooltip: "It's Alright with Me - Part time",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/cStOvI74hQo?list=RDEs4NrOnoNb4",
+                tooltip: "Dekha Hi Nahi - Osho Jain",
+                genre: "ambient"
+            },
+            {
+                url: "https://youtu.be/zb04XMBTCHs?list=RDzb04XMBTCHs",
+                tooltip: "Corbon Amodio - lucy~",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/Lzi7ljJiLJQ?list=RDEMy141Wvar295XUJZwYfSl0A",
+                tooltip: "boy pablo - Everytime",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/mj9av_hGxPc?list=RDmj9av_hGxPc",
+                tooltip: "skin - otuka\nHeavy fucking grunge.",
+                genre: "emo"
+            },
+            {
+                url: "https://youtu.be/Ts3CtSWxERM?list=RDTs3CtSWxERM",
+                tooltip: "chemical - Blood Nose",
+                genre: "emo"
+            },
+            {
+                url: "https://youtu.be/T5t4ESxWEtM?list=RDT5t4ESxWEtM",
+                tooltip: "Takebacks - Jagger Finn",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/YZucNUkkJak?list=RDYZucNUkkJak",
+                tooltip: "chandol - C'EST LA VIE\nUnique af",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/pSLpTftj5S4?list=RDpSLpTftj5S4",
+                tooltip: "Cosmo Pyke - Wish you were gone\n2nd Fav Cosmo Pyke song",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/DMp4xLgDHqY?list=RDDMp4xLgDHqY",
+                tooltip: "ifg2 (feat. jagger finn)",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/t9RpudiM-Hs?list=RDt9RpudiM-Hs",
+                tooltip: "FUR - Eyes",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/_zPkFL8o4Ow?list=RDlPKcSvja3jM",
+                tooltip: "Spider Song - flyingfish",
+                genre: "shoegaze"
+            },
+            {
+                url: "https://youtu.be/ymP9fUlF-Ok?list=RDlPKcSvja3jM",
+                tooltip: "gave you my all - juggler",
+                genre: "shoegaze"
+            }
+        ];
+
+        // Extract the 11-character YouTube video ID from any youtu.be URL
+        function getYouTubeThumbnail(url) {
+            if (!url) return null;
+            const match = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+            return match ? `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg` : null;
+        }
+
+        const gridContainer = document.getElementById("niche-songs-grid");
+
+        nicheSongs.forEach(song => {
+            const card = document.createElement("div");
+            card.className = "song-card";
+
+            card.setAttribute("data-genre", song.genre);
+
+            const thumbUrl = getYouTubeThumbnail(song.url);
+            const fallbackLabel = encodeURIComponent(song.fallbackText || song.tooltip.split("\n")[0]);
+            const fallbackImg = `https://placehold.co/120x120/141475/a3a3a3?text=${fallbackLabel}`;
+
+            const img = document.createElement("img");
+            img.src = thumbUrl || fallbackImg;
+            img.alt = song.tooltip;
+            img.title = song.tooltip;
+            img.loading = "lazy";
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = fallbackImg;
+            };
+
+            if (song.url) {
+                const link = document.createElement("a");
+                link.href = song.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.title = song.tooltip;
+                link.appendChild(img);
+                card.appendChild(link);
+            } else {
+                const wrapper = document.createElement("div");
+                wrapper.className = "no-link";
+                wrapper.title = song.tooltip;
+                wrapper.appendChild(img);
+                card.appendChild(wrapper);
+            }
+
+            gridContainer.appendChild(card);
+        });
+        // Filter song cards by genre when a filter button is clicked
+        function filterSongs(genre, buttonElement) {
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            buttonElement.classList.add("active");
+
+            const cards = document.querySelectorAll(".song-card");
+            cards.forEach(card => {
+                const cardGenre = card.getAttribute("data-genre");
+                if (genre === "all" || cardGenre === genre) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+
+    </ol>
+
+    </p>
+
+
+</body>
+</html>
