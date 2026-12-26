@@ -31,7 +31,7 @@
     <div>
         Song of the Year: <br>
     </div>
-
+<!--
     <div>
         Favourate artists:
         <ol>
@@ -51,8 +51,39 @@
             <li>Nick Drake</li>
             <li>Polyphia</li>
             <li>Peter Cat Recording Co.</li>
+            <li>John Mayer</li>
         </ol>
     </div>
+-->
+    <div class="artists" id="artists"></div>
+
+    <script>
+    const names = [
+      "Nothing", "Vacations", "Kings of Convenience", "TTNG",
+      "Elliott Smith", "Mac DeMarco", "Mondrang Project", "The Koi",
+      "Zoo Kid", "Cosmo Pyke", "BADBADNOTGOOD", "Dev Lemons",
+      "Mom Jeans", "Nick Drake", "Polyphia", "Peter Cat Recording Co."
+    ];
+
+    names.forEach((name, i) => {
+      const figure = document.createElement("figure");
+      const img = document.createElement("img");
+      const caption = document.createElement("figcaption");
+      img.alt = name;
+      caption.textContent = name;
+      figure.append(img, caption);
+      document.getElementById("artists").append(figure);
+
+      window["artist" + i] = result => {
+        if (result.data && result.data[0]) img.src = result.data[0].picture_big;
+      };
+
+      const script = document.createElement("script");
+      script.src = "https://api.deezer.com/search/artist?q=" +
+        encodeURIComponent(name) + "&limit=1&output=jsonp&callback=artist" + i;
+      document.body.append(script);
+    });
+    </script>
 
     <h3>Songs/Albums I don't wanna miss:</h3>
 
@@ -550,6 +581,16 @@
                 url: "https://youtu.be/PeeT_scbNJs",
                 tooltip: "talking to flowers",
                 genre: "indie"
+            },
+            {
+                url: "https://youtu.be/z8B3IfNIIKk",
+                tooltip: "The Long Faces - Where She Lay",
+                genre: "indie"
+            },
+            {
+                url: "https://youtu.be/MxCSUlLRy9E",
+                tooltip: "Snowing - so i shotgunned a beer and went back to bed - 1080p",
+                genre: "emo"
             }
         ];
 
