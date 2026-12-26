@@ -56,35 +56,25 @@
     </div>
 -->
     Artists I Love:<br>
-    <div class="artists" id="artists"></div>
 
-    <script>
-    const names = [
-      "Nothing", "Vacations", "Kings of Convenience", "TTNG",
-      "Elliott Smith", "Mac DeMarco", "Mondrang Project", "The Koi",
-      "Zoo Kid", "Cosmo Pyke", "BADBADNOTGOOD", "Dev Lemons",
-      "Mom Jeans", "Nick Drake", "Polyphia", "Peter Cat Recording Co."
-    ];
-
-    names.forEach((name, i) => {
-      const figure = document.createElement("figure");
-      const img = document.createElement("img");
-      const caption = document.createElement("figcaption");
-      img.alt = name;
-      caption.textContent = name;
-      figure.append(img, caption);
-      document.getElementById("artists").append(figure);
-
-      window["artist" + i] = result => {
-        if (result.data && result.data[0]) img.src = result.data[0].picture_big;
-      };
-
-      const script = document.createElement("script");
-      script.src = "https://api.deezer.com/search/artist?q=" +
-        encodeURIComponent(name) + "&limit=1&output=jsonp&callback=artist" + i;
-      document.body.append(script);
-    });
-    </script>
+    <div class="artists">
+      <figure><img src="artists/nothing.jpg" alt="Nothing"><figcaption>Nothing (shoegaze)</figcaption></figure>
+      <figure><img src="artists/vacations.jpg" alt="Vacations"><figcaption>Vacations</figcaption></figure>
+      <figure><img src="artists/koc.jpg" alt="Kings of Convenience"><figcaption>Kings of Convenience</figcaption></figure>
+      <figure><img src="artists/ttng.jpg" alt="TTNG"><figcaption>TTNG (most of their songs I like)</figcaption></figure>
+      <figure><img src="artists/elliot.jpg" alt="Elliott Smith"><figcaption>Elliott Smith</figcaption></figure>
+      <figure><img src="artists/macdemarco.jpg" alt="Mac DeMarco"><figcaption>Mac DeMarco</figcaption></figure>
+      <figure><img src="artists/mondrangproj.jpg" alt="Mondrang Project"><figcaption>Mondrang Project</figcaption></figure>
+      <figure><img src="artists/thekoi.jpg" alt="The Koi"><figcaption>The Koi</figcaption></figure>
+      <figure><img src="artists/zookid.jpg" alt="Zoo Kid"><figcaption>Zoo Kid</figcaption></figure>
+      <figure><img src="artists/cosmopyke.jpg" alt="Cosmo Pyke"><figcaption>Cosmo Pyke</figcaption></figure>
+      <figure><img src="artists/bbng.jpg" alt="BADBADNOTGOOD"><figcaption>BADBADNOTGOOD</figcaption></figure>
+      <figure><img src="artists/devlemons.jpg" alt="Dev Lemons"><figcaption>Dev Lemons</figcaption></figure>
+      <figure><img src="artists/momjeans.jpg" alt="Mom Jeans"><figcaption>Mom Jeans</figcaption></figure>
+      <figure><img src="artists/nickdrake.jpg" alt="Nick Drake"><figcaption>Nick Drake</figcaption></figure>
+      <figure><img src="artists/polyphia.jpg" alt="Polyphia"><figcaption>Polyphia</figcaption></figure>
+      <figure><img src="artists/pcrc.jpg" alt="Peter Cat Recording Co."><figcaption>Peter Cat Recording Co.</figcaption></figure>
+    </div>
 
     <h3>Songs/Albums I don't wanna miss:</h3>
 
