@@ -87,6 +87,7 @@
 
 /*Artists*/
 .artists { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
-.artists figure { margin: 0; }
-.artists img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.artists figure { margin: 0; text-align: center;}
+/*.artists img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; } */
+.artists img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .artists figcaption { margin-top: 6px; }
